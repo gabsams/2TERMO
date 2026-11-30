@@ -1,89 +1,176 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Studio Ghibli - Exercícios Bootstrap</title>
 </head>
-<body>
-<!-- Exercicio 3 -->
-     <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
-        <section class="container">
-            <a class="navbar-brand" href="#">Studio Ghibli</a>
-        
-            <button class="navbar-toggler"
-            type="button"
-            data-bs-toggler="collapse"
-            data-bs-target="#menuPrincipal"
-            aria-controls="menuPrincipal"
-            aria-expanded="false"
-            aria-label="Abrir navegação"
-            >
-            <span class="navbar-toggler-icon"></span>
+<body class="bg-light">
+
+    <!-- Exercícios 3 e 4: Navbar simples e responsiva -->
+    <nav class="navbar navbar-expand-lg bg-dark p-3" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Studio Ghibli</a>
+
+            <button class="navbar-toggler" 
+                type="button" 
+                data-bs-toggle="collapse"
+                data-bs-target="#menuGhibli"
+                aria-controls="menuGhibli"
+                aria-expanded="false"
+                aria-label="Abrir Navegação">
+                <span class="navbar-toggler-icon"></span>
             </button>
 
-            <section class="collapse navbar-collapse" id="menuPrincipal">
-                <section class="navbar-nav ms-auto">
-                    <a class="nav-link active" aria-current="page" href="">Inicio</a>
-                    <a class="nav-link href=">Inicio</a>
-                    <a class="nav-link href=">Inicio</a>
-                
-                </section>
-            </section>
-        
-        </section>
-
+            <div class="collapse navbar-collapse" id="menuGhibli">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link active" href="#inicio" aria-current="page">Início</a>
+                    <a class="nav-link" href="#filmes">Filmes</a>
+                    <a class="nav-link" href="#status">Exibições</a>
+                </div>
+            </div>
+        </div>
     </nav>
-    
-    
-<!-- Exercicio 1 -->
-    <h1>Cartão 1</h1>
-    <section>
-    <article class="card h-100">
-        <section class="card-body">
-            <h2 class="card-title">Produção</h2>
-            <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias modi saepe sed doloremque corrupti impedit assumenda eaque culpa architecto quo asperiores accusantium suscipit optio illum fugiat animi error, rem nam.</p>
-            <a href="#" class="btn btn-danger">Veja mais</a>
+
+    <main class="container my-5">
+        <!-- Exercício 1: Primeiro Card (Destaque) -->
+        <section id="inicio" class="mb-5">
+            <h2 class="mb-3">Exercício 1 - Destaque Ghibli</h2>
+               <section id="Destaque-Ghibli" class="carousel slide m-4 p-4" data-bs-ride="carousel">
+        <article class="carousel-inner">
+            <aside class="carousel-item active" data-bs-interval="2000">
+                <img src="https://studioghibli.com.br/wp-content/uploads/2020/04/A-Viagem-de-Chihiro-chihiro-e-haku.jpg" class="d-block w-100" alt="Chihiro-Kohaku">
+            </aside>
+            <aside class="carousel-item" data-bs-interval="2000">
+                <img src="https://i.pinimg.com/1200x/fe/f8/bf/fef8bf29ed9ece68a97ef6f415298e7d.jpg" class="d-block w-100" alt="Chihiro-Zeniba">
+            </aside>
+            <aside class="carousel-item" data-bs-interval="2000">
+                <img src="https://cinemacao.com/wp-content/uploads/2018/02/a4b501010833f504eb8ee04514be1d67.png" class="d-block w-100" alt="Chihiro-Haku">
+            </aside>
+        </article>
+        <div class="card-body">
+                    <h3 class="card-title h5">A Viagem de Chihiro</h3>
+                    <p class="card-text">Chihiro e os seus pais entram num mundo mágico governado por deuses, bruxas e espíritos, onde humanos são transformados em animais.</p>
+                    <a href="#" class="btn btn-info">Ver Detalhes</a>
+                </div>
+    </section>
+
+        <hr class="my-5">
+
+        <!-- Exercício 2: Grade de 6 Cards com row-cols-* e h-100 -->
+        <section id="filmes" class="mb-5">
+            <h2 class="mb-4">Exercício 2 - Catálogo de Filmes (6 Cards)</h2>
+            
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                
+                <!-- Card 1 -->
+                <div class="col">
+                    <article class="card h-100 shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfJtvrsE7WehHmqlpSRcC18DxiaCvCKI5O9jgZmoSA3Q&s=10" class="card-img-top" alt="Meu Amigo Totoro">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Meu Amigo Totoro</h3>
+                            <p class="card-text">Duas irmãs mudam-se para o campo e descobrem que a floresta vizinha é habitada por espíritos mágicos adoráveis.</p>
+                            <a href="#" class="btn btn-warning">Assistir</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col">
+                    <article class="card h-100 shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNBL6fwg3pAFy4YwJS-E0JnkZxURTw_li7jQOYC-bTCQ&s=10" class="card-img-top" alt="O Castelo Animado">
+                        <div class="card-body">
+                            <h3 class="card-title h5">O Castelo Animado</h3>
+                            <p class="card-text">Uma jovem chapeleira recebe uma maldição que a transforma numa idosa e procura ajuda no castelo ambulante do mago Howl.</p>
+                            <a href="#" class="btn btn-secondary">Assistir</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col">
+                    <article class="card h-100 shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3ZsmwrVamIBUkofySxPNGLXGS6qOE4M1wr75tNXK5PQ&s=10" class="card-img-top" alt="Princesa Mononoke">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Princesa Mononoke</h3>
+                            <p class="card-text">Um jovem príncipe em busca de cura vê-se no meio de uma guerra entre os deuses da floresta e uma colónia mineira.</p>
+                            <a href="#" class="btn btn-danger">Assistir</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col">
+                    <article class="card h-100 shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRScC_YkmKL84etr0yelqKvngjLuPyYCNRkbIiFbcnOxA&s=10" class="card-img-top" alt="Ponyo">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Ponyo</h3>
+                            <p class="card-text">Uma peixinha dourada filha de um feiticeiro marinho foge de casa e deseja tornar-se humana após fazer amizade com um menino.</p>
+                            <a href="#" class="btn btn-success">Assistir</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="col">
+                    <article class="card h-100 shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1KOc8c6CSyVSVqcqP3xBHCke-O05DxUH-kaAewGPDnQ&s=10" class="card-img-top" alt="O Serviço de Entregas da Kiki">
+                        <div class="card-body">
+                            <h3 class="card-title h5">O Serviço de Entregas da Kiki</h3>
+                            <p class="card-text">Ao completar 13 anos, uma jovem bruxa muda-se para uma cidade costeira com o seu gato falante para abrir um negócio de entregas.</p>
+                            <a href="#" class="btn btn-primary">Assistir</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="col">
+                    <article class="card h-100 shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiLti86DNZ_XfaeBJ8Kd43yuqsNaEA44vGokW1vf5Fgw&s=10" class="card-img-top" alt="O Túmulo dos Vagalumes">
+                        <div class="card-body">
+                            <h3 class="card-title h5">O Túmulo dos Vagalumes</h3>
+                            <p class="card-text">Dois irmãos lutam pela sobrevivência no Japão durante os últimos meses da Segunda Guerra Mundial numa história emocionante.</p>
+                            <a href="#" class="btn btn-dark">Assistir</a>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
         </section>
-    </article>
-    </section>
 
+        <hr class="my-5">
 
-<!-- Exercicio 5 -->
+        <!-- Exercício 5: Estados com Badges -->
+        <section id="status" class="mb-5">
+            <h2 class="mb-3">Exercício 5 - Estados das Salas de Projeção (Badges)</h2>
+            <p class="fs-5">Projetor Sala Totoro: <span class="badge text-bg-success">Operando</span></p>
+            <p class="fs-5">Projetor Sala Chihiro: <span class="badge text-bg-warning">Manutenção</span></p>
+            <p class="fs-5">Projetor Sala Mononoke: <span class="badge text-bg-danger">Parada</span></p>
+        </section>
 
-<h1>Badges</h1>
+        <hr class="my-5">
 
-    <p>
-        <span class="badge text- bg-success">Operando</span>
-    </p>
+        <!-- Exercício 6: Alertas -->
+        <section class="mb-5">
+            <h2 class="mb-3">Exercício 6 - Alertas do Sistema</h2>
+            
+            <div class="alert alert-success" role="alert">
+                Sessão confirmada: Todas as cópias digitais dos filmes estão prontas para exibição.
+            </div>
 
-  
-    <p>
-        Buzz <span class="badge text- bg-warning">Manutenção</span>
-    </p>
+            <div class="alert alert-warning" role="alert">
+                Atenção: A calibração do sistema de som da Sala 2 será feita dentro de 30 minutos.
+            </div>
 
-  
-    <p>
-        Slinky <span class="badge text- bg-danger">Parada</span>
-    </p>
+            <div class="alert alert-danger" role="alert">
+                Alerta crítico: Falha na bobina de projeção da Sala 3. Sessão temporariamente interrompida.
+            </div>
+        </section>
 
+    </main>
 
-<!-- Exercicio 6 -->
-
-    <section class="alert alert-success" role="alert">
-        Máquinas operando normalmente.
-    </section>
-
-    <section class="alert alert-warning" role="alertdialog">
-        Máquinas precisando de manutenção
-    </section>
-
-    <section class="alert alert-danger">
-        Máquinas em situação de alerta.
-    </section>
-
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <!-- Link do JS do Bootstrap corrigido (.net) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
 </html>
