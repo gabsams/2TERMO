@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nome": "Maria",
+    "idade": 29,
+    "funcao": "Manutenção Industrial"
+  },
+  {
+    "id": 2,
+    "nome": "Felipe",
+    "idade": 30,
+    "funcao": "Manutenção Industrial"
+  },
+  {
+    "id": 3,
+    "nome": "Evellyn",
+    "idade": 28,
+    "funcao": "Eletromecânica"
+  },
+  {
+    "id": 4,
+    "nome": "Guilherme",
+    "idade": 40,
+    "funcao": "Soldador Industrial"
+  }
+]
