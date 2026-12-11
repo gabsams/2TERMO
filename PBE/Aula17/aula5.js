@@ -1,29 +1,24 @@
-const { carregarDados } = require("./aula1");
+const { carregarDados } = require("./aula01"); 
+const { salvarMaquinas } = require("./aula04"); 
 
-
-function adicionarMaquinaComValidacao (novaMaquina) {
-    const maquinas = carregarDados;
-
-// const { salvarMaquinas } = require("./aula4");
-
-
-function adicionarMaquinacomValidacao (novaMaquina) {
+function adicionarMaquinaComValidacao(novaMaquina) {
     const maquinas = carregarDados();
 
-
-    //Verificar se existe o mesmo ID:
     const idJaExiste = maquinas.some((m) => m.id === novaMaquina.id);
 
     if (idJaExiste) {
 
-        console.error(`[Erro] Operacao cancelada: Ja existe uma maquina com o ID ${novaMaquina.id}.`)
+        console.error(`[Erro] Operacao cancelada. ja existe maquina com ID`);
+        return false;
+
     }
+
     maquinas.push(novaMaquina);
     salvarMaquinas(maquinas);
-    console.log(`[SUCESSO] Maquina '${novaMaquina.nome}' adicionada com sucesso!`);
+    console.log(`[SUCESSO] Maquina ${novaMaquina.nome} adicionada com sucesso!`);
     return true;
+
 }
 
-//Teste de gravação
-adicionarMaquinaComValidacao({id: 1, nome: "Torno", setor: "Usinagem", status: "operacional"}); //Deve Falhar
-adicionarMaquinaComValidacao({id: 5, nome: "Guilhotina Hidraulica", setor: "Corte", status: "operacional"}); //Deve Salvar'
+adicionarMaquinaComValidacao({id: 1, nome: "Torno", setor: "Usinagem", status: "operacional"});//Deve falhar
+adicionarMaquinaComValidacao({id: 5, nome: "Guilhotina", setor: "Corte", status: "operacional"}); //Deve salvar
