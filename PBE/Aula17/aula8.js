@@ -18,8 +18,8 @@ function salvarMaquinas(maquinas) {
 }
 
 // Script para exclusão de registros
-function removerMaquina(id) {
-    const maquinas = carregarDados();
+function removerMaquina(id) { //Define a função que remove uma máquina
+    const maquinas = carregarDados(); //Carrega a lista de máquinas
     const indice = maquinas.findIndex((m) => m.id === id);
     if(indice === -1){
         console.warn(`[AVISO] Nenhuma maquina encontrada com o ID ${id}. Nada a ser removido.`);
@@ -27,8 +27,8 @@ function removerMaquina(id) {
         return false;
     }
     // Remove 1 item a partir do indice encontrado
-    const[maquinaRemovida] = maquinas.splice(indice, 1);
-    salvarMaquinas(maquinas);
+    const[maquinaRemovida] = maquinas.splice(indice, 1); //Remove uma máquian da lista
+    salvarMaquinas(maquinas); //Salva a lista atualizada
     console.log(`[SUCESSO] Maquina '${maquinaRemovida.nome}' (ID: ${maquinaRemovida.id}) foi excluida`);
     return true;
 }
