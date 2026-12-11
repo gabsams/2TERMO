@@ -17,4 +17,4 @@ function adicionarMaquinaComValidacao (novaMaquina) {
 
 //Teste de gravação
 adicionarMaquinaComValidacao({id: 1, nome: "Torno", setor: "Usinagem", status: "operacional"}); //Deve Falhar
-adicionarMaquinaComValidacao({id: 5, nome: "Guilhotina Hidraulica", setor: "Corte", status: "operacional"}); //Deve Salvar
+adicionarMaquinaComValidacao({id: 5, nome: "Guilhotina Hidraulica", setor: "Corte", status: "operacional"}); //Deve Salvar' 

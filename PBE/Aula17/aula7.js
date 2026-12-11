@@ -1,0 +1,29 @@
+const fs = require('node:fs');
+const path = require('node:path');
+
+const lista = path.join(__dirname, 'maquinas.json');
+//Trecho base pra carregamento do array json
+function carregarDados() {
+    if (!fs.existsSync(lista)) return [];
+    const texto = fs.readFileSync(lista, 'utf-8');
+    if(!texto.trim()) return [];
+    return JSON.parse(texto);
+}
+function salvarMaquinas(maquinas) {
+    fs.writeFileSync(lista, JSON.stringify(maquinas, null, 2), 'utf-8');
+}
+
+//Ativar a trava de segurança do ID
+function atualizarMaquina(id, dadosAtualizados) {
+    const maquinas = carregarDados();
+    const indice = maquinas.findIndex((m) => m.id === id);
+
+    if (indice === -1) {
+        console.warn(`[AVISO] Maquina com ID ${id} nao foi encontrada.`);
+        return false;
+    }
+    //Trava:
+    if ('id' in dadosAtualizados && dadosAtualizados.id !== id) {
+        console.warn("[SEGURANÇA] Tentativa de alterar o ID bloqueada. O ID original foi mantido.")
+    }
+}
